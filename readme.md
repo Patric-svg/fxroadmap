@@ -28,7 +28,7 @@ Six stages of modules, each with curated free courses, videos, tools and books, 
 ## ✨ Features
 
 - Expandable modules with linked learning resources
-- Overall progress counter as you tick off modules
+- Overall progress counter as you tick off modules, saved in your browser between visits
 - Single static page with no build step or dependencies
 
 ## 🚀 Run locally
@@ -61,13 +61,13 @@ docs/         # screenshot
 |---|---|---|
 | Live site root shows **404 NOT_FOUND** | Vercel looks for `index.html` | Keep `vercel.json` in the repo, or open `/forex.html` directly |
 | Page loads without styling | `style.css` path changed or file renamed | Keep `forex.html`, `style.css` and `main.js` in the same folder |
-| Progress resets after reload | Progress is held in page memory | Expected for now; see the roadmap below |
+| Progress resets after reload | Browser storage blocked (private window or strict privacy settings), or site data was cleared | Use a normal window and allow site data for fxroadmap.vercel.app |
 | "Resources" buttons do nothing | `main.js` failed to load or has an error | Open the browser console (F12) and check for errors or a 404 on `main.js` |
 | A resource link is broken | External site moved the page | Open an issue or update the link in `forex.html` |
 
 ## 🗺️ Roadmap
 
-- [ ] Save progress between visits with `localStorage`
+- [x] Save progress between visits with `localStorage`
 - [ ] Dark mode
 - [ ] Search across modules
 

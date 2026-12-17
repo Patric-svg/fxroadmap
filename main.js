@@ -75,3 +75,26 @@
             loadProgress();
             updateProgress();
         });
+
+// Persist progress between visits (localStorage)
+(function () {
+  var KEY = 'fxRoadmapProgress.v1';
+  function modules() { return Array.prototype.slice.call(document.querySelectorAll('.module')); }
+  function persist() {
+    try {
+      var done = [];
+      modules().forEach(function (m, i) { if (m.classList.contains('completed')) done.push(i); });
+      localStorage.setItem(KEY, JSON.stringify(done));
+    } catch (e) { /* storage unavailable (e.g. private mode) */ }
+  }
+  function restore() {
+    var done = [];
+    try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { done = []; }
+    var list = modules();
+    done.forEach(function (i) { if (list[i]) list[i].classList.add('completed'); });
+    if (done.length && typeof updateProgress === 'function') updateProgress();
+  }
+  // Capture phase: module handlers may stop propagation
+  document.addEventListener('click', function () { setTimeout(persist, 0); }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore); else restore();
+})();
